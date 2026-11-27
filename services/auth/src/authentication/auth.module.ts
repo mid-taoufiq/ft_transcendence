@@ -1,7 +1,14 @@
 import { Module } from '@nestjs/common'
 import { JwtModule } from '@nestjs/jwt'
 import { AuthController } from './auth.controller';
-import { AuthService } from './auth.service';
+import { RegisterService } from './auth.register.service';
+import { LoginService } from './auth.login.service';
+import { TwoFactorService } from './auth.2fa.service';
+import { PasswordResetService } from './auth.password.service';
+import { GoogleAuthService } from './auth.google.service';
+import { LogoutService } from './auth.logout.service';
+import { AnalyticsNotifierService } from './analytics.notifier.service';
+import { SuperadminSeedService } from './superadmin.seed.service';
 import { readFileSync } from 'fs'
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
@@ -23,6 +30,20 @@ import { ConfigService } from '@nestjs/config';
 		})
 	],
 	controllers: [AuthController],
-	providers: [AuthService, PrismaService, MailService, GoogleStrategy, RedisService, ConfigService]
+	providers: [
+		RegisterService,
+		LoginService,
+		TwoFactorService,
+		PasswordResetService,
+		GoogleAuthService,
+		LogoutService,
+		AnalyticsNotifierService,
+		SuperadminSeedService,
+		PrismaService,
+		MailService,
+		GoogleStrategy,
+		RedisService,
+		ConfigService,
+	]
 })
 export class AuthModule {}
